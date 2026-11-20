@@ -1,4 +1,4 @@
-Installation and maintenance notes for [beedware/.dotfiles](https://github.com/beedware/.dotfiles), personal Void Linux dotfiles managed with GNU Stow.
+Installation and maintenance notes for personal Void Linux dotfiles managed with GNU Stow.
 
 - [Partitioning](Partitioning): disk layout and formatting
 - [Fresh Install](Fresh-Install): end-to-end install flow
