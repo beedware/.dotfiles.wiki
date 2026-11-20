@@ -1,9 +1,9 @@
 Installation and maintenance notes for [beedware/.dotfiles](https://github.com/beedware/.dotfiles), personal Void Linux dotfiles managed with GNU Stow.
 
-- [Partitioning](partitioning): disk layout and formatting
-- [Fresh Install](fresh-install): end-to-end install flow
-- [Scripts](scripts): `add/` script dependency reference
-- [System Notes](system): generic system setup notes
-- [Troubleshooting](troubleshooting): common desktop fixes
-- [Laptop Notes](laptop): laptop-specific notes
-- [System Update Checklist](update): system update checklist
+- [Partitioning](Partitioning): disk layout and formatting
+- [Fresh Install](Fresh-Install): end-to-end install flow
+- [Scripts](Scripts): `add/` script dependency reference
+- [System Notes](System-Notes): generic system setup notes
+- [Troubleshooting](Troubleshooting): common desktop fixes
+- [Laptop Notes](Laptop-Notes): laptop-specific notes
+- [System Update Checklist](System-Update-Checklist): system update checklist

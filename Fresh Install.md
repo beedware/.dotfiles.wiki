@@ -1,6 +1,6 @@
 These steps assume the base Void live image, the one that boots to a TTY.
 
-For partitioning and disk setup, see [Partitioning](partitioning).
+For partitioning and disk setup, see [Partitioning](Partitioning).
 
 # Install Void
 
@@ -102,5 +102,5 @@ those, first make sure `add/flathub` has been run, then do:
 add/gaming
 ```
 
-See [Scripts](scripts) for the script dependency tree and standalone
+See [Scripts](Scripts) for the script dependency tree and standalone
 components.
