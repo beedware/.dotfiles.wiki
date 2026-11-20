@@ -1,5 +1,3 @@
-# Partitioning
-
 These steps cover using `cfdisk` or `fdisk` to create partitions before
 installing Void Linux.
 

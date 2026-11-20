@@ -1,8 +1,6 @@
-# Troubleshooting
-
 Generic fixes for issues that can appear on Void Linux desktop installs.
 
-## Thunar Media Handling Under i3
+# Thunar Media Handling Under i3
 
 Some desktop components expect a DBus session. If Thunar volume or media
 handling does not work when launching i3 from LightDM, create an i3 desktop
@@ -22,7 +20,7 @@ DesktopNames=i3
 Keywords=tiling;wm;windowmanager;window;manager;
 ```
 
-## elogind Is Already Running
+# elogind Is Already Running
 
 Void Linux can report that `elogind` is already running if the service is linked
 incorrectly or started elsewhere.
@@ -37,7 +35,7 @@ sudo unlink /var/service/elogind
 If `unlink` reports that the path is not a symlink, inspect it before removing
 anything.
 
-## Default Application MIME Error
+# Default Application MIME Error
 
 If setting a default application fails with an error like:
 
@@ -63,7 +61,7 @@ Verify temp-file creation works next to the target:
 tmp=$(mktemp ~/.dotfiles/.config/mimeapps.list.XXXXXX) && rm "$tmp"
 ```
 
-## SPICE Agent In Virtual Machines
+# SPICE Agent In Virtual Machines
 
 For Void guests in virt-manager, install and enable the SPICE agent so clipboard,
 display resizing, and desktop integration work properly:

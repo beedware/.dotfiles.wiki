@@ -1,9 +1,7 @@
-# Scripts
-
 The `add/` scripts install packages and configure related tools. Run only what
 the machine needs.
 
-## Dependency Tree
+# Dependency Tree
 
 ```text
 add/cli
@@ -44,7 +42,7 @@ add/pcvr
 `-- add/wayvr
 ```
 
-## Standalone Components
+# Standalone Components
 
 Each script owns most dependencies for the matching config or tool, but scripts
 that use another package manager must be run after that package manager is
@@ -73,7 +71,7 @@ add/power
 add/printers
 ```
 
-## Optional Scripts
+# Optional Scripts
 
 Run this on a QEMU/KVM host or guest:
 

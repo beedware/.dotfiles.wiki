@@ -1,6 +1,4 @@
-# Laptop Notes
-
-## Lid Suspend
+# Lid Suspend
 
 For laptop suspend behavior, disable the `acpid` service and let
 `xfce4-power-manager` handle lid close:
@@ -18,7 +16,7 @@ HandleLidSwitchExternalPower=suspend
 HandleLidSwitchDocked=ignore
 ```
 
-## TLP Power Profiles
+# TLP Power Profiles
 
 Useful manual TLP power profile commands:
 
@@ -28,7 +26,7 @@ sudo tlp balanced
 sudo tlp performance
 ```
 
-## X11 Touchpad
+# X11 Touchpad
 
 For a generic X11/libinput touchpad configuration, create:
 

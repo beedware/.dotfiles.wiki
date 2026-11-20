@@ -1,6 +1,4 @@
-# System Update Checklist
-
-## Core System
+# Core System
 
 - [ ] Update xbps packages: `sudo xbps-install -Syu`
 - [ ] Remove obsolete xbps packages: `sudo xbps-remove -Oo`
@@ -8,18 +6,18 @@
 - [ ] Remove unused Flatpak runtimes: `flatpak uninstall --unused`
 - [ ] Repair Flatpak state if needed: `flatpak repair`
 
-## Calendars
+# Calendars
 
 - [ ] Update org calendars: `~/Compendium/Journal/.scripts/calendars kings`
 - [ ] Update Hijri org calendar: `~/Compendium/Journal/.scripts/calendars hijri -g "$(date +%Y/%m/%d)" "$(date -d "$(date +%Y-%m-01) +2 months -1 day" +%Y/%m/%d)"`
 
-## Editors
+# Editors
 
 - [ ] Update Neovim plugins/packages from inside Neovim with the configured plugin manager.
 - [ ] Update Emacs packages from inside Emacs with the configured package manager.
 - [ ] Verify Firefox profile `user.js` symlinks and browser extensions/settings after profile changes.
 
-## Language Tooling
+# Language Tooling
 
 - [ ] Update Rust toolchains: `rustup update`
 - [ ] Update cargo-installed tools if `cargo-update` is installed: `cargo install-update -a`
@@ -33,7 +31,7 @@
 - [ ] Update SDKMAN if installed: `sdk selfupdate`, `sdk update`, `sdk upgrade`
 - [ ] Update Flutter after changing the pinned SDK or as needed: `flutter upgrade`, `flutter precache`, `flutter doctor`
 
-## Pinned Downloads
+# Pinned Downloads
 
 For each item, check the upstream release, edit the pinned values in the listed `add/` script, then run the install command.
 
@@ -50,13 +48,13 @@ For each item, check the upstream release, edit the pinned values in the listed 
 | [ ]  | GHCup       | `add/haskell` | `VERSION`, SHA256            | GHCup releases                              | `sh ~/.dotfiles/add/haskell`                      |
 | [ ]  | SDKMAN      | `add/java`    | installer checksum           | `https://get.sdkman.io`                     | rerun Java setup if needed                        |
 
-## Source Trees And Auth
+# Source Trees And Auth
 
 - [ ] Update Void packages clones at `~/Projects/beedware/void-packages` and `~/Projects/void-linux/void-packages`: `git fetch --all --prune`, merge or rebase upstream, then run `./xbps-src bootstrap-update`.
 - [ ] Verify GitHub auth and remotes: `ssh -T git@github.com`, `gh auth status`, `git lfs pull`
 - [ ] Verify Codeberg auth and remotes: `ssh -T git@codeberg.org`, `git remote -v`
 
-## Final Checks
+# Final Checks
 
 - [ ] Refresh font cache after font changes: `fc-cache -rv`
 - [ ] Verify relevant runit services after upgrades: `sudo sv status nix-daemon`, `sudo sv status libvirtd`, `sudo sv status virtlogd`, `sudo sv status virtlockd`, `sudo sv status spice-vdagentd`, `sudo sv status docker`, `sudo sv status avahi-daemon`, `sudo sv status postgresql`, `sudo sv status cupsd`, `sudo sv status cups-browsed`, `sudo sv status tlp`, `sudo sv status dbus`, `sudo sv status elogind`, `sudo sv status lightdm`, `sudo sv status polkitd`, `sudo sv status cronie`, `sudo sv status NetworkManager`, `sudo sv status bluetoothd`

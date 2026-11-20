@@ -1,8 +1,6 @@
-# System Notes
-
 Generic Linux system notes that are useful after the base desktop is installed.
 
-## Root Bashrc
+# Root Bashrc
 
 `.bashrc.root` is the Bash config intended for the root user. It is ignored by
 Stow, so install it explicitly when root should use it:
@@ -11,7 +9,7 @@ Stow, so install it explicitly when root should use it:
 sudo cp ~/.dotfiles/.bashrc.root /root/.bashrc
 ```
 
-## GRUB OS Prober
+# GRUB OS Prober
 
 If GRUB needs to detect other installed operating systems, enable OS probing and
 regenerate the boot menu.
@@ -29,7 +27,7 @@ sudo os-prober
 sudo update-grub
 ```
 
-## Wi-Fi DNS Fallback
+# Wi-Fi DNS Fallback
 
 For temporary DNS troubleshooting, add public resolvers to `/etc/resolv.conf`:
 
@@ -41,7 +39,7 @@ nameserver 8.8.8.8
 Network managers may overwrite this file, so treat it as a quick diagnostic or
 fallback rather than permanent configuration.
 
-## Sudo Password Feedback
+# Sudo Password Feedback
 
 To show visual feedback while typing a `sudo` password, edit sudoers safely:
 
@@ -61,7 +59,7 @@ For one user, add:
 Defaults:<USER> pwfeedback
 ```
 
-## Vial Udev Rule
+# Vial Udev Rule
 
 Vial-compatible keyboards need a udev rule so the current user can access the
 device without running Vial as root.
@@ -75,7 +73,7 @@ sudo --preserve-env=USER_GID sh -c 'echo "KERNEL==\"hidraw*\", SUBSYSTEM==\"hidr
 
 Reference: <https://get.vial.today/manual/linux-udev.html>
 
-## Brightness At Startup
+# Brightness At Startup
 
 To set display brightness during boot, add a brightness command to
 `/etc/rc.local`:
@@ -90,7 +88,7 @@ Example command:
 brightnessctl set 100%
 ```
 
-## i3 Scratchpad Terminal
+# i3 Scratchpad Terminal
 
 This optional i3 recipe creates a dedicated scratchpad terminal. The terminal
 starts with a unique window class, i3 moves it to the scratchpad automatically,
@@ -109,7 +107,7 @@ bindsym $mod+minus [class="scratchterm"] scratchpad show, move position center
 
 Use a binding that does not conflict with the main i3 config.
 
-## tmux Copy To X11 Clipboard
+# tmux Copy To X11 Clipboard
 
 For X11 sessions, copy tmux selections to the system clipboard with `xclip`:
 

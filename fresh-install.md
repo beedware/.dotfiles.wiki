@@ -1,10 +1,8 @@
-# Fresh Install
-
 These steps assume the base Void live image, the one that boots to a TTY.
 
 For partitioning and disk setup, see [Partitioning](partitioning).
 
-## Install Void
+# Install Void
 
 From the live image, log in as `root` and start the installer:
 
@@ -15,7 +13,7 @@ void-installer
 Use the partitioning doc as the disk layout reference. After the install
 finishes, reboot into the installed system.
 
-## Update The Base System
+# Update The Base System
 
 Log in to the installed system and update XBPS first:
 
@@ -24,7 +22,7 @@ sudo xbps-install -Syu xbps
 sudo xbps-install -Syu
 ```
 
-## Install The Desktop
+# Install The Desktop
 
 Install XFCE, Xorg, LightDM, PipeWire, Bluetooth, and NetworkManager:
 
@@ -34,7 +32,7 @@ add/xfce4
 
 This script reboots when it finishes.
 
-## Install Graphics Drivers
+# Install Graphics Drivers
 
 After rebooting, choose the script for the machine.
 
@@ -55,7 +53,7 @@ add/amd
 These scripts reboot when they finish. Do not run both unless the machine
 intentionally needs both driver stacks.
 
-## Set Up GitHub And Codeberg
+# Set Up GitHub And Codeberg
 
 After rebooting, set up GitHub and Codeberg SSH:
 
@@ -68,7 +66,7 @@ add/codeberg
 The script copies the new public key to the clipboard and waits while you add
 it to GitHub and Codeberg.
 
-## Install Script Dependencies
+# Install Script Dependencies
 
 Install the package managers and language tools required by later `add/`
 scripts:
@@ -85,7 +83,7 @@ add/flathub
 make sure `~/.cargo/bin` is on `PATH` before running scripts that require
 `cargo`.
 
-## Install Applications
+# Install Applications
 
 Install the terminal and graphical applications after the dependency providers
 above:

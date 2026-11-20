@@ -1,5 +1,3 @@
-# Dotfiles Wiki
-
 Installation and maintenance notes for [beedware/.dotfiles](https://github.com/beedware/.dotfiles), personal Void Linux dotfiles managed with GNU Stow.
 
 - [Partitioning](partitioning): disk layout and formatting
