@@ -199,16 +199,6 @@ HandleLidSwitchExternalPower=suspend
 HandleLidSwitchDocked=ignore
 ```
 
-# TLP Power Profiles
-
-Useful manual TLP power profile commands:
-
-```bash
-sudo tlp power-saver
-sudo tlp balanced
-sudo tlp performance
-```
-
 # X11 Touchpad
 
 For a generic X11/libinput touchpad configuration, create:
