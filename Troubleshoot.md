@@ -1,16 +1,3 @@
-# Hide dropdown and use a username field for LightDM
-
-```bash
-sudo -E nvim /etc/lightdm/lightdm.conf
-```
-
-Under `[Seat:*]` add:
-
-```
-greeter-hide-users=true
-greeter-show-manual-login=true
-```
-
 # Thunar Media Handling Under i3
 
 Some desktop components expect a DBus session. If Thunar volume or media
@@ -81,85 +68,6 @@ Stow, so install it explicitly when root should use it:
 sudo cp ~/.dotfiles/.bashrc.root /root/.bashrc
 ```
 
-# GRUB OS Prober
-
-If GRUB needs to detect other installed operating systems, enable OS probing and
-regenerate the boot menu.
-
-Make sure `/etc/default/grub` contains:
-
-```conf
-GRUB_DISABLE_OS_PROBER=false
-```
-
-Then run:
-
-```bash
-sudo os-prober
-sudo update-grub
-```
-
-# Wi-Fi DNS Fallback
-
-For temporary DNS troubleshooting, add public resolvers to `/etc/resolv.conf`:
-
-```conf
-nameserver 1.1.1.1
-nameserver 8.8.8.8
-```
-
-Network managers may overwrite this file, so treat it as a quick diagnostic or
-fallback rather than permanent configuration.
-
-# Sudo Password Feedback
-
-To show visual feedback while typing a `sudo` password, edit sudoers safely:
-
-```bash
-sudo visudo
-```
-
-For all users, add:
-
-```sudoers
-Defaults pwfeedback
-```
-
-For one user, add:
-
-```sudoers
-Defaults:<USER> pwfeedback
-```
-
-# Vial Udev Rule
-
-Vial-compatible keyboards need a udev rule so the current user can access the
-device without running Vial as root.
-
-Use the current rule from the Vial Linux manual:
-
-```bash
-export USER_GID="$(id -g)"
-sudo --preserve-env=USER_GID sh -c 'echo "KERNEL==\"hidraw*\", SUBSYSTEM==\"hidraw\", ATTRS{serial}==\"*vial:f64c2b3c*\", MODE=\"0660\", GROUP=\"$USER_GID\", TAG+=\"uaccess\", TAG+=\"udev-acl\"" > /etc/udev/rules.d/59-vial.rules && udevadm control --reload && udevadm trigger'
-```
-
-Reference: <https://get.vial.today/manual/linux-udev.html>
-
-# Brightness At Startup
-
-To set display brightness during boot, add a brightness command to
-`/etc/rc.local`:
-
-```bash
-sudo -E nvim /etc/rc.local
-```
-
-Example command:
-
-```bash
-brightnessctl set 100%
-```
-
 # tmux Copy To X11 Clipboard
 
 For X11 sessions, copy tmux selections to the system clipboard with `xclip`:
@@ -183,51 +91,13 @@ duplicates.
 
 # Lid Suspend
 
-For laptop suspend behavior, disable the `acpid` service and let
-`xfce4-power-manager` handle lid close:
+If lid-close handling conflicts with the desktop power manager, check whether
+`acpid` is also handling lid events. When using `xfce4-power-manager`, disable
+the conflicting runit service by unlinking its service symlink:
 
 ```bash
-sudo rm /var/service/acpid
+sudo unlink /var/service/acpid
 ```
 
-Then make sure `/etc/elogind/logind.conf` contains:
-
-```ini
-[Login]
-HandleLidSwitch=suspend
-HandleLidSwitchExternalPower=suspend
-HandleLidSwitchDocked=ignore
-```
-
-# X11 Touchpad
-
-For a generic X11/libinput touchpad configuration, create:
-
-```text
-/etc/X11/xorg.conf.d/30-touchpad.conf
-```
-
-Example:
-
-```conf
-Section "InputClass"
-    Identifier "touchpad"
-    MatchIsTouchpad "on"
-    Driver "libinput"
-    Option "Tapping" "on"
-    Option "ClickMethod" "clickfinger"
-    Option "ScrollMethod" "twofinger"
-    Option "NaturalScrolling" "true"
-EndSection
-```
-
-# ProtonVPN via Wireguard
-
-Copy the downloaded config into `/etc/wireguard`, lock down permissions, bring the tunnel up, then refresh DNS.
-
-``` bash
-sudo cp ~/Downloads/proton.conf /etc/wireguard/proton.conf
-sudo chmod 600 /etc/wireguard/proton.conf
-sudo wg-quick up proton
-sudo resolvconf -u
-```
+Inspect the path first. If it is not a symlink, do not remove it blindly.
+Keep the desired lid actions in `/etc/elogind/logind.conf`.
