@@ -230,3 +230,14 @@ Section "InputClass"
     Option "NaturalScrolling" "true"
 EndSection
 ```
+
+# ProtonVPN via Wireguard
+
+Copy the downloaded config into `/etc/wireguard`, lock down permissions, bring the tunnel up, then refresh DNS.
+
+``` bash
+sudo cp ~/Downloads/proton.conf /etc/wireguard/proton.conf
+sudo chmod 600 /etc/wireguard/proton.conf
+sudo wg-quick up proton
+sudo resolvconf -u
+```
