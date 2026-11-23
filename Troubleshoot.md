@@ -61,17 +61,6 @@ Verify temp-file creation works next to the target:
 tmp=$(mktemp ~/.dotfiles/.config/mimeapps.list.XXXXXX) && rm "$tmp"
 ```
 
-# SPICE Agent In Virtual Machines
-
-For Void guests in virt-manager, install and enable the SPICE agent so clipboard,
-display resizing, and desktop integration work properly:
-
-```bash
-sudo xbps-install -S spice-vdagent
-sudo ln -s /etc/sv/spice-vdagentd /var/service/
-sudo reboot
-```
-
 # Root Bashrc
 
 `.bashrc.root` is the Bash config intended for the root user. It is ignored by
@@ -159,25 +148,6 @@ Example command:
 ```bash
 brightnessctl set 100%
 ```
-
-# i3 Scratchpad Terminal
-
-This optional i3 recipe creates a dedicated scratchpad terminal. The terminal
-starts with a unique window class, i3 moves it to the scratchpad automatically,
-and a binding toggles it when needed.
-
-Example using Alacritty:
-
-```i3
-exec --no-startup-id alacritty --class scratchterm,scratchterm
-
-for_window [class="scratchterm"] floating enable
-for_window [class="scratchterm"] move scratchpad
-
-bindsym $mod+minus [class="scratchterm"] scratchpad show, move position center
-```
-
-Use a binding that does not conflict with the main i3 config.
 
 # tmux Copy To X11 Clipboard
 
