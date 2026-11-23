@@ -1,5 +1,3 @@
-Desktop fixes, system setup notes, and laptop configuration for Void Linux.
-
 # Hide dropdown and use a username field for LightDM
 
 ```bash
