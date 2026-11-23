@@ -142,6 +142,15 @@ Run this on a QEMU/KVM host or guest:
 add/qemu-kvm
 ```
 
+For virt-manager guests, install and enable the SPICE agent for clipboard
+sharing, display resizing, and desktop integration:
+
+```bash
+sudo xbps-install -S spice-vdagent
+sudo ln -s /etc/sv/spice-vdagentd /var/service/
+sudo reboot
+```
+
 Run this on laptops where TLP power management is wanted:
 
 ```bash
