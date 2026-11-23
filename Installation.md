@@ -1,3 +1,5 @@
+# Install Base Void Linux
+
 These steps cover using `cfdisk` or `fdisk` to create partitions before
 installing Void Linux.
 
@@ -31,8 +33,6 @@ mkfs.ext4 /dev/[ROOT]
 swapon /dev/[SWAP]
 ```
 
-# Install Void
-
 From the live image, log in as `root` and start the installer:
 
 ```bash
@@ -42,7 +42,7 @@ void-installer
 Use the partitioning doc as the disk layout reference. After the install
 finishes, reboot into the installed system.
 
-# Update The Base System
+# Clone the repository
 
 Log in to the installed system and update XBPS first:
 
@@ -51,11 +51,10 @@ sudo xbps-install -Syu xbps
 sudo xbps-install -Syu
 ```
 
-# Clone the repository
+And then the `README` for initial dependencies and steps after cloning this
+repository to follow the next steps.
 
-Please read the README and clone this repository to follow the next steps.
-
-# Install The Desktop
+# Install a Desktop Environment
 
 Install XFCE, Xorg, LightDM, PipeWire, Bluetooth, and NetworkManager:
 
@@ -65,7 +64,7 @@ add/xfce4
 
 This script reboots when it finishes.
 
-# Install Graphics Drivers
+## Install Graphics Drivers
 
 After rebooting, choose the script for the machine.
 
@@ -86,7 +85,7 @@ add/amd
 These scripts reboot when they finish. Do not run both unless the machine
 intentionally needs both driver stacks.
 
-# Set Up GitHub And Codeberg
+## Set Up GitHub And Codeberg
 
 After rebooting, set up GitHub and Codeberg SSH:
 
@@ -99,7 +98,7 @@ add/codeberg
 The script copies the new public key to the clipboard and waits while you add
 it to GitHub and Codeberg.
 
-# Install Script Dependencies
+## Install Script Dependencies
 
 Install the package managers and language tools required by later `add/`
 scripts:
@@ -116,7 +115,7 @@ add/flathub
 make sure `~/.cargo/bin` is on `PATH` before running scripts that require
 `cargo`.
 
-# Install Applications
+## Install Applications
 
 Install the terminal and graphical applications after the dependency providers
 above:
@@ -135,36 +134,7 @@ those, first make sure `add/flathub` has been run, then do:
 add/gaming
 ```
 
-## Standalone Components
-
-Each script owns most dependencies for the matching config or tool, but scripts
-that use another package manager must be run after that package manager is
-installed.
-
-`add/i3wm` assumes `add/xfce4` has already been run. It only installs the
-i3-specific pieces on top of the XFCE/Xorg/PipeWire base.
-
-Scripts that can be run independently after the base setup include:
-
-```text
-add/docker
-add/qemu-kvm
-add/dotnet
-add/flutter
-add/java
-add/godot
-add/postgresql
-add/prolog
-add/nix
-add/zed
-add/helium
-add/vial
-add/mpd
-add/power
-add/printers
-```
-
-# Optional Scripts
+### Optional additions
 
 Run this on a QEMU/KVM host or guest:
 
