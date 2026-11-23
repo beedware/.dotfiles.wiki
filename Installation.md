@@ -22,6 +22,10 @@ sudo xbps-install -Syu xbps
 sudo xbps-install -Syu
 ```
 
+# Clone the repository
+
+Please read the README and clone this repository to follow the next steps.
+
 # Install The Desktop
 
 Install XFCE, Xorg, LightDM, PipeWire, Bluetooth, and NetworkManager:
