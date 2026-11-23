@@ -106,5 +106,45 @@ those, first make sure `add/flathub` has been run, then do:
 add/gaming
 ```
 
-See [Scripts](Scripts) for the script dependency tree and standalone
-components.
+## Standalone Components
+
+Each script owns most dependencies for the matching config or tool, but scripts
+that use another package manager must be run after that package manager is
+installed.
+
+`add/i3wm` assumes `add/xfce4` has already been run. It only installs the
+i3-specific pieces on top of the XFCE/Xorg/PipeWire base.
+
+Scripts that can be run independently after the base setup include:
+
+```text
+add/docker
+add/qemu-kvm
+add/dotnet
+add/flutter
+add/java
+add/godot
+add/postgresql
+add/prolog
+add/nix
+add/zed
+add/helium
+add/vial
+add/mpd
+add/power
+add/printers
+```
+
+# Optional Scripts
+
+Run this on a QEMU/KVM host or guest:
+
+```bash
+add/qemu-kvm
+```
+
+Run this on laptops where TLP power management is wanted:
+
+```bash
+add/power
+```
