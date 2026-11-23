@@ -37,16 +37,16 @@ For each item, check the upstream release, edit the pinned values in the listed 
 
 | Done | App         | Script        | Update                       | Source                                      | Install                                           |
 | ---- | ----------- | ------------- | ---------------------------- | ------------------------------------------- | ------------------------------------------------- |
-| [ ]  | Zed         | `add/zed`     | `VERSION`, arch SHA256s      | `zed-industries/zed`                        | `sh ~/.dotfiles/add/zed`                          |
-| [ ]  | Vial        | `add/vial`    | `VERSION`, SHA256            | `vial-kb/vial-gui`                          | `sh ~/.dotfiles/add/vial`                         |
-| [ ]  | Helium      | `add/helium`  | `VERSION`, SHA256            | `imputnet/helium-linux`                     | `sh ~/.dotfiles/add/helium`                       |
-| [ ]  | WayVR       | `add/wayvr`   | `VERSION`, SHA256            | `wayvr-org/wayvr`                           | `sh ~/.dotfiles/add/wayvr`                        |
-| [ ]  | Faugus      | `add/faugus`  | `VERSION`, `RELEASE`, SHA256 | `Faugus/faugus-launcher`                    | `sh ~/.dotfiles/add/faugus`                       |
-| [ ]  | Heroic      | `add/heroic`  | `VERSION`, SHA256            | `Heroic-Games-Launcher/HeroicGamesLauncher` | `sh ~/.dotfiles/add/heroic`                       |
-| [ ]  | .NET SDK    | `add/dotnet`  | `VERSION`, SHA512            | Microsoft builds                            | `sh ~/.dotfiles/add/dotnet`                       |
-| [ ]  | Flutter SDK | `add/flutter` | `VERSION`, SHA256            | Google storage                              | `sh ~/.dotfiles/add/flutter`                      |
-| [ ]  | GHCup       | `add/haskell` | `VERSION`, SHA256            | GHCup releases                              | `sh ~/.dotfiles/add/haskell`                      |
-| [ ]  | SDKMAN      | `add/java`    | installer checksum           | `https://get.sdkman.io`                     | rerun Java setup if needed                        |
+|      | Zed         | `add/zed`     | `VERSION`, arch SHA256s      | `zed-industries/zed`                        | `sh ~/.dotfiles/add/zed`                          |
+|      | Vial        | `add/vial`    | `VERSION`, SHA256            | `vial-kb/vial-gui`                          | `sh ~/.dotfiles/add/vial`                         |
+|      | Helium      | `add/helium`  | `VERSION`, SHA256            | `imputnet/helium-linux`                     | `sh ~/.dotfiles/add/helium`                       |
+|      | WayVR       | `add/wayvr`   | `VERSION`, SHA256            | `wayvr-org/wayvr`                           | `sh ~/.dotfiles/add/wayvr`                        |
+|      | Faugus      | `add/faugus`  | `VERSION`, `RELEASE`, SHA256 | `Faugus/faugus-launcher`                    | `sh ~/.dotfiles/add/faugus`                       |
+|      | Heroic      | `add/heroic`  | `VERSION`, SHA256            | `Heroic-Games-Launcher/HeroicGamesLauncher` | `sh ~/.dotfiles/add/heroic`                       |
+|      | .NET SDK    | `add/dotnet`  | `VERSION`, SHA512            | Microsoft builds                            | `sh ~/.dotfiles/add/dotnet`                       |
+|      | Flutter SDK | `add/flutter` | `VERSION`, SHA256            | Google storage                              | `sh ~/.dotfiles/add/flutter`                      |
+|      | GHCup       | `add/haskell` | `VERSION`, SHA256            | GHCup releases                              | `sh ~/.dotfiles/add/haskell`                      |
+|      | SDKMAN      | `add/java`    | installer checksum           | `https://get.sdkman.io`                     | rerun Java setup if needed                        |
 
 # Source Trees And Auth
 
