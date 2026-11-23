@@ -1,5 +1,18 @@
 Desktop fixes, system setup notes, and laptop configuration for Void Linux.
 
+# Hide dropdown and use a username field for LightDM
+
+```bash
+sudo -E nvim /etc/lightdm/lightdm.conf
+```
+
+Under `[Seat:*]` add:
+
+```
+greeter-hide-users=true
+greeter-show-manual-login=true
+```
+
 # Thunar Media Handling Under i3
 
 Some desktop components expect a DBus session. If Thunar volume or media
