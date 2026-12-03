@@ -101,18 +101,8 @@ it to GitHub and Codeberg.
 ## Install Script Dependencies
 
 Install the package managers and language tools required by later `add/`
-scripts:
-
-```bash
-add/node
-add/python
-add/haskell
-add/rust
-add/flathub
-```
-
-`add/flathub` reboots when it finishes. After `add/rust`, open a new shell or
-make sure `~/.cargo/bin` is on `PATH` before running scripts that require
+scripts as needed. Note that `add/flathub` reboots when it finishes. After `add/rust`, open 
+a new shell or make sure `~/.cargo/bin` is on `PATH` before running scripts that require
 `cargo`.
 
 ## Install Applications
