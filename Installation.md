@@ -146,3 +146,9 @@ Run this on laptops where TLP power management is wanted:
 ```bash
 add/power
 ```
+
+### Setup NeoVim
+
+```bash
+nvim --headless '+Setup' '+qa'
+```
