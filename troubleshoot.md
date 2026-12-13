@@ -1,5 +1,3 @@
-# tmux copy to the X11 clipboard
-
 If tmux selections don't reach the desktop clipboard in an X11 session, use
 `xclip` for copy mode:
 
@@ -18,7 +16,7 @@ bind-key -T copy-mode MouseDragEnd1Pane send-keys -X copy-pipe-and-cancel "xclip
 
 Replace any existing copy-mode bindings for these keys.
 
-# Hold NVIDIA driver packages on Void
+---
 
 If you need to stay on a known-good NVIDIA driver release, hold the driver
 packages you have installed. Check their names with `xbps-query -l | grep nvidia`;
@@ -36,7 +34,7 @@ When you're ready to resume driver updates, unhold the same packages:
 sudo xbps-pkgdb -m unhold nvidia nvidia-dkms nvidia-firmware nvidia-gtklibs nvidia-libs nvidia-libs-32bit
 ```
 
-# Lid suspend service conflict
+---
 
 If lid-close handling conflicts with the desktop power manager, check whether
 `acpid` is also handling lid events. If it conflicts with `xfce4-power-manager`,
