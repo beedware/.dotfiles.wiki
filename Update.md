@@ -36,6 +36,7 @@ the linked script, then rerun it.
 - [ ] .NET SDK: [`add/dotnet`](https://github.com/beedware/.dotfiles/blob/main/add/dotnet)
 - [ ] Flutter SDK: [`add/flutter`](https://github.com/beedware/.dotfiles/blob/main/add/flutter), then `flutter doctor`
 - [ ] GHCup and Haskell tools: [`add/haskell`](https://github.com/beedware/.dotfiles/blob/main/add/haskell)
+- [ ] Signal: [`add/signal`](https://github.com/beedware/.dotfiles/blob/main/add/signal)
 
 # Source Trees And Auth
 
