@@ -1,4 +1,8 @@
-# elogind Is Already Running
+# i3 requires DBUS session
+
+Some applications require DBUS to run. As a result we should have dbus start the window manager. Find the fix in `add/i3wm`.
+
+# elogind is already running
 
 Void Linux can report that `elogind` is already running if the service is linked
 incorrectly or started elsewhere.
@@ -48,7 +52,7 @@ Stow, so install it explicitly when root should use it:
 sudo cp ~/.dotfiles/.bashrc.root /root/.bashrc
 ```
 
-# tmux Copy To X11 Clipboard
+# tmux copy does not work with GNOME terminal
 
 For X11 sessions, copy tmux selections to the system clipboard with `xclip`:
 
@@ -69,7 +73,7 @@ bind-key -T copy-mode MouseDragEnd1Pane send-keys -X copy-pipe-and-cancel "xclip
 If existing copy-mode bindings already exist, replace them instead of adding
 duplicates.
 
-# Lid Suspend
+# Screen does not open after suspending lid
 
 If lid-close handling conflicts with the desktop power manager, check whether
 `acpid` is also handling lid events. When using `xfce4-power-manager`, disable
