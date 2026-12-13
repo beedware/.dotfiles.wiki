@@ -35,3 +35,16 @@ When you're ready to resume driver updates, unhold the same packages:
 ```bash
 sudo xbps-pkgdb -m unhold nvidia nvidia-dkms nvidia-firmware nvidia-gtklibs nvidia-libs nvidia-libs-32bit
 ```
+
+# Lid suspend service conflict
+
+If lid-close handling conflicts with the desktop power manager, check whether
+`acpid` is also handling lid events. If it conflicts with `xfce4-power-manager`,
+inspect `/var/service/acpid` and confirm it's a runit service symlink before
+unlinking it:
+
+```bash
+sudo unlink /var/service/acpid
+```
+
+Keep the desired lid actions in `/etc/elogind/logind.conf`.
