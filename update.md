@@ -5,14 +5,13 @@
 
 ---
 
-**Remove old Void kernels.** Check the running version with `uname -r`, list
-installed images with `ls /boot/vmlinuz-*`, and list removable versions with
-`vkpurge list`. Keep the running kernel and at least one other kernel you've
-successfully booted. For each older version you no longer need, run
-`sudo vkpurge rm VERSION` with the exact version from `vkpurge list`. If you use
-GRUB, regenerate the boot menu with `sudo update-grub`.
-
-**Repair Flatpak.** Run `flatpak repair` if the installation needs repair.
+- Check the running kernel version: `uname -r`
+- List installed kernel images: `ls /boot/vmlinuz-*`
+- List removable kernel versions: `vkpurge list`
+- Keep the running kernel and at least one other kernel you've successfully booted.
+- Remove each unwanted older kernel: `sudo vkpurge rm <VERSION>`
+- If you use GRUB, regenerate the boot menu: `sudo update-grub`
+- Repair the installation if needed: `flatpak repair`
 
 ---
 
