@@ -5,13 +5,12 @@
 
 ---
 
-- Check the running kernel version: `uname -r`
-- List installed kernel images: `ls /boot/vmlinuz-*`
-- List removable kernel versions: `vkpurge list`
-- Keep the running kernel and at least one other kernel you've successfully booted.
-- Remove each unwanted older kernel: `sudo vkpurge rm <VERSION>`
-- If you use GRUB, regenerate the boot menu: `sudo update-grub`
-- Repair the installation if needed: `flatpak repair`
+- [ ] `uname -r`
+- [ ] `ls /boot/vmlinuz-*`
+- [ ] `vkpurge list`
+- [ ] `sudo vkpurge rm <VERSION>` for each unwanted kernel, keeping the running kernel and at least one other successfully booted kernel
+- [ ] `sudo update-grub` if using GRUB
+- [ ] `flatpak repair` if needed
 
 ---
 
