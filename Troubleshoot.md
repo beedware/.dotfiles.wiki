@@ -1,50 +1,3 @@
-# i3 requires DBUS session
-
-[`add/i3wm`](https://github.com/beedware/.dotfiles/blob/main/add/i3wm) installs
-the LightDM session entry that starts i3 via `dbus-run-session`.
-
-# elogind is already running
-
-Void Linux can report that `elogind` is already running if the service is linked
-incorrectly or started elsewhere.
-
-If `/var/service/elogind` is the problem, unlink it and let the active session
-manager own the process:
-
-```bash
-sudo unlink /var/service/elogind
-```
-
-If `unlink` reports that the path is not a symlink, inspect it before removing
-anything.
-
-# Default Application MIME Error
-
-If setting a default application fails with an error like:
-
-```text
-Failed to set default application for "<file>".
-Failed to create file "../.dotfiles/.config/mimeapps.list.XXXXXX": No such file or directory.
-```
-
-The live file may be a relative symlink from `~/.config/mimeapps.list` into the
-dotfiles repo. Some GUI tools fail when creating a temporary file beside that
-relative symlink target.
-
-Use the absolute symlink from the
-[README quick start](https://github.com/beedware/.dotfiles#quick-start).
-
-Verify temp-file creation works next to the target:
-
-```bash
-tmp=$(mktemp ~/.dotfiles/.config/mimeapps.list.XXXXXX) && rm "$tmp"
-```
-
-# Root Bashrc
-
-Stow skips `.bashrc.root`. [`add/shell`](https://github.com/beedware/.dotfiles/blob/main/add/shell)
-installs it for root and is already run by `add/cli` via `add/pde`.
-
 # tmux copy does not work with GNOME terminal
 
 For X11 sessions, copy tmux selections to the system clipboard with `xclip`:
@@ -65,16 +18,3 @@ bind-key -T copy-mode MouseDragEnd1Pane send-keys -X copy-pipe-and-cancel "xclip
 
 If existing copy-mode bindings already exist, replace them instead of adding
 duplicates.
-
-# Screen does not open after suspending lid
-
-If lid-close handling conflicts with the desktop power manager, check whether
-`acpid` is also handling lid events. When using `xfce4-power-manager`, disable
-the conflicting runit service by unlinking its service symlink:
-
-```bash
-sudo unlink /var/service/acpid
-```
-
-Inspect the path first. If it is not a symlink, do not remove it blindly.
-Keep the desired lid actions in `/etc/elogind/logind.conf`.
