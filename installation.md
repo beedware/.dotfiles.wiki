@@ -1,5 +1,3 @@
-# Install Base Void Linux
-
 Boot the Void Linux live image, log in as `root`, and run:
 
 ```bash
@@ -25,7 +23,7 @@ sudo xbps-install -Syu
 
 Follow the README.md in this repository to clone and apply the dotfiles.
 
-# Next Steps
+---
 
 Run the following scripts from `~/.dotfiles` as needed.
 
