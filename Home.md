@@ -1,3 +1,0 @@
-- [Installation](Installation): end-to-end install flow
-- [Troubleshoot](Troubleshoot): tmux clipboard and NVIDIA driver package holds
-- [Update](Update): system update checklist
