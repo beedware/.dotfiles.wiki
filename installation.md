@@ -1,111 +1,44 @@
 # Install Base Void Linux
 
-Recommended layout for a UEFI system:
-
-1. `512M` EFI System partition `/boot/efi`
-2. `4G` swap partition `[SWAP]`
-3. Remaining space for root `/`
-
-## Use the installer
-
-From the live image, log in as `root` and run `void-installer`. Use its
-partitioning and filesystem steps with the layout above. Reboot after the
-installation finishes.
-
-## Alternative: prepare the partitions manually
-
-Use `lsblk` to identify the target disk, then partition it with `cfdisk` or
-`fdisk`. On UEFI, choose `gpt` and use the partition types `EFI System`,
-`Linux swap`, and `Linux filesystem`.
-
-Replace the example device paths below with the partitions you just created.
-Formatting erases their contents.
+Boot the Void Linux live image, log in as `root`, and run:
 
 ```bash
-mkfs.vfat -F 32 /dev/BOOT_EFI
-mkswap /dev/SWAP
-mkfs.ext4 /dev/ROOT
-swapon /dev/SWAP
+void-installer
 ```
 
-Use these filesystems in the rest of your installation without formatting them
-again.
+For UEFI systems, use GPT with the following partition layout:
 
-# Clone the repository
+| Size      | Filesystem | Mount point |
+|-----------|------------|-------------|
+| 512M      | FAT32      | `/boot/efi` |
+| 4G        | Swap       | `[SWAP]`    |
+| Remaining | ext4       | `/`         |
 
-Log in to the installed system and update XBPS first:
+Complete the installation and reboot into the installed system.
+
+Update XBPS and the system:
 
 ```bash
 sudo xbps-install -Syu xbps
 sudo xbps-install -Syu
 ```
 
-Follow the [README quick start](https://github.com/beedware/.dotfiles#quick-start)
-to clone and apply the dotfiles. Run the scripts below from `~/.dotfiles`.
+Follow the README.md in this repository to clone and apply the dotfiles.
 
-# Install a Desktop Environment
+# Next Steps
 
-Install XFCE, Xorg, LightDM, PipeWire, Bluetooth, and NetworkManager:
+Run the following scripts from `~/.dotfiles` as needed.
 
-```bash
-add/xfce4
-```
+- `add/xfce4` - XFCE, Xorg, LightDM, PipeWire, Bluetooth and NetworkManager.
+- `add/nvidia` - NVIDIA graphics drivers.
+- `add/amd` - AMD graphics drivers.
+- `add/i3wm` - i3 window manager.
+- `add/github` - GitHub and SSH key setup.
+- `add/cli` - Includes Codeberg setup.
+- `add/cli` - Command-line applications and TLP power management.
+- `add/gui` - Graphical applications.
+- `add/gaming` - Gaming applications.
+- `add/qemu-kvm` - Virtualization with host and guest options.
 
-This script reboots when it finishes.
-
-## Install Graphics Drivers
-
-After rebooting, choose the script for the machine.
-
-For NVIDIA systems:
-
-```bash
-cd ~/.dotfiles
-add/nvidia
-```
-
-For AMD systems:
-
-```bash
-cd ~/.dotfiles
-add/amd
-```
-
-These scripts reboot when they finish. Do not run both unless the machine
-intentionally needs both driver stacks.
-
-## Set Up GitHub
-
-After rebooting, run `add/github` and follow its SSH key prompt. `add/cli`
-handles Codeberg setup later.
-
-## Install Script Dependencies
-
-Run `add/node` and `add/rust` before `add/cli`. If `npm` or `cargo` isn't on
-`PATH` yet, open a new login shell or sign out and back in. Run `add/flathub`
-before `add/gui` or `add/gaming`; it reboots when it finishes.
-
-## Install Applications
-
-Install the terminal and graphical applications after the dependency providers
-above:
-
-```bash
-add/cli
-add/gui
-add/i3wm
-```
-
-`add/cli` also runs `add/power`, which installs and enables TLP. For gaming
-packages, run `add/gaming`.
-
-### Optional additions
-
-Run `add/qemu-kvm` and choose `host` or `guest`. Guest mode installs and starts
-the SPICE agent for clipboard sharing and display resizing.
-
-### Setup NeoVim
-
-```bash
-nvim --headless '+Setup' '+qa'
-```
+> **Note:** The XFCE, graphics driver and Flathub scripts automatically
+> reboot the system.
