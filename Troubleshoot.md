@@ -1,23 +1,3 @@
-# Thunar Media Handling Under i3
-
-Some desktop components expect a DBus session. If Thunar volume or media
-handling does not work when launching i3 from LightDM, create an i3 desktop
-entry that starts i3 under `dbus-run-session`.
-
-Place it with the other X sessions, usually under `/usr/share/xsessions/`:
-
-```desktop
-[Desktop Entry]
-Name=i3
-Comment=improved dynamic tiling window manager
-Exec=dbus-run-session -- i3
-TryExec=i3
-Type=XSession
-X-LightDM-DesktopName=i3
-DesktopNames=i3
-Keywords=tiling;wm;windowmanager;window;manager;
-```
-
 # elogind Is Already Running
 
 Void Linux can report that `elogind` is already running if the service is linked
