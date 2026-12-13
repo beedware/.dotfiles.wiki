@@ -21,25 +21,21 @@
 - [ ] `volta list`
 - [ ] `add/ai`
 - [ ] `pipx list`, `pipx upgrade-all`, `uv tool list`, `uv tool upgrade --all`
-- [ ] `ghcup upgrade`, `ghcup tui`, `ghcup install ghc --set recommended`, `ghcup install cabal latest`, `ghcup install stack latest`, `cabal update`
 - [ ] `sdk selfupdate`, `sdk update`, `sdk upgrade`
-- [ ] `flutter upgrade`, `flutter precache`, `flutter doctor`
 
 # Pinned Downloads
 
-For each item, check the upstream release, edit the pinned values in the listed
-`add/` script, then run the install command.
+Check the upstream release, update the version and any associated checksum in
+the linked script, then rerun it.
 
-- [ ] Zed
-- [ ] Vial
-- [ ] Helium
-- [ ] WayVR
-- [ ] Faugus
-- [ ] Heroic
-- [ ] .NET SDK
-- [ ] Flutter SDK
-- [ ] GHCup
-- [ ] SDKMAN
+- [ ] Vial: [`add/vial`](https://github.com/beedware/.dotfiles/blob/main/add/vial)
+- [ ] Helium: [`add/helium`](https://github.com/beedware/.dotfiles/blob/main/add/helium)
+- [ ] WayVR: [`add/wayvr`](https://github.com/beedware/.dotfiles/blob/main/add/wayvr)
+- [ ] Faugus: [`add/faugus`](https://github.com/beedware/.dotfiles/blob/main/add/faugus)
+- [ ] Heroic: [`add/heroic`](https://github.com/beedware/.dotfiles/blob/main/add/heroic)
+- [ ] .NET SDK: [`add/dotnet`](https://github.com/beedware/.dotfiles/blob/main/add/dotnet)
+- [ ] Flutter SDK: [`add/flutter`](https://github.com/beedware/.dotfiles/blob/main/add/flutter), then `flutter doctor`
+- [ ] GHCup and Haskell tools: [`add/haskell`](https://github.com/beedware/.dotfiles/blob/main/add/haskell)
 
 # Source Trees And Auth
 

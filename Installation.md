@@ -39,8 +39,7 @@ From the live image, log in as `root` and start the installer:
 void-installer
 ```
 
-Use the partitioning doc as the disk layout reference. After the install
-finishes, reboot into the installed system.
+Use the layout above in the installer, then reboot into the installed system.
 
 # Clone the repository
 
@@ -51,8 +50,8 @@ sudo xbps-install -Syu xbps
 sudo xbps-install -Syu
 ```
 
-And then the `README` for initial dependencies and steps after cloning this
-repository to follow the next steps.
+Follow the [README quick start](https://github.com/beedware/.dotfiles#quick-start)
+to clone and apply the dotfiles. Run the scripts below from `~/.dotfiles`.
 
 # Install a Desktop Environment
 
@@ -85,25 +84,16 @@ add/amd
 These scripts reboot when they finish. Do not run both unless the machine
 intentionally needs both driver stacks.
 
-## Set Up GitHub And Codeberg
+## Set Up GitHub
 
-After rebooting, set up GitHub and Codeberg SSH:
-
-```bash
-cd ~/.dotfiles
-add/github
-add/codeberg
-```
-
-The script copies the new public key to the clipboard and waits while you add
-it to GitHub and Codeberg.
+After rebooting, run `add/github` and follow its SSH key prompt. `add/cli`
+handles Codeberg setup later.
 
 ## Install Script Dependencies
 
-Install the package managers and language tools required by later `add/`
-scripts as needed. Note that `add/flathub` reboots when it finishes. After `add/rust`, open 
-a new shell or make sure `~/.cargo/bin` is on `PATH` before running scripts that require
-`cargo`.
+Run `add/node` and `add/rust` before `add/cli`. Open a new shell if `npm` or
+`cargo` isn't on `PATH` yet. Run `add/flathub` before `add/gui` or `add/gaming`;
+it reboots when it finishes.
 
 ## Install Applications
 
@@ -116,36 +106,13 @@ add/gui
 add/i3wm
 ```
 
-This installs the general tools needed for common CLI workflows, development
-and productivity. This does not install gaming related packages. To install
-those, first make sure `add/flathub` has been run, then do:
-
-```bash
-add/gaming
-```
+`add/cli` also runs `add/power`, which installs and enables TLP. For gaming
+packages, run `add/gaming`.
 
 ### Optional additions
 
-Run this on a QEMU/KVM host or guest:
-
-```bash
-add/qemu-kvm
-```
-
-For virt-manager guests, install and enable the SPICE agent for clipboard
-sharing, display resizing, and desktop integration:
-
-```bash
-sudo xbps-install -S spice-vdagent
-sudo ln -s /etc/sv/spice-vdagentd /var/service/
-sudo reboot
-```
-
-Run this on laptops where TLP power management is wanted:
-
-```bash
-add/power
-```
+Run `add/qemu-kvm` and choose `host` or `guest`. Guest mode installs and starts
+the SPICE agent for clipboard sharing and display resizing.
 
 ### Setup NeoVim
 

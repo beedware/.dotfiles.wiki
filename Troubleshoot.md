@@ -1,6 +1,7 @@
 # i3 requires DBUS session
 
-Some applications require DBUS to run. As a result we should have dbus start the window manager. Find the fix in `add/i3wm`.
+[`add/i3wm`](https://github.com/beedware/.dotfiles/blob/main/add/i3wm) installs
+the LightDM session entry that starts i3 via `dbus-run-session`.
 
 # elogind is already running
 
@@ -30,8 +31,8 @@ The live file may be a relative symlink from `~/.config/mimeapps.list` into the
 dotfiles repo. Some GUI tools fail when creating a temporary file beside that
 relative symlink target.
 
-Ensure the dotfiles config directory exists, then replace the symlink with an
-absolute one, the fix is in the `README.md`.
+Use the absolute symlink from the
+[README quick start](https://github.com/beedware/.dotfiles#quick-start).
 
 Verify temp-file creation works next to the target:
 
@@ -41,12 +42,8 @@ tmp=$(mktemp ~/.dotfiles/.config/mimeapps.list.XXXXXX) && rm "$tmp"
 
 # Root Bashrc
 
-`.bashrc.root` is the Bash config intended for the root user. It is ignored by
-Stow, so install it explicitly when root should use it:
-
-```bash
-sudo cp ~/.dotfiles/.bashrc.root /root/.bashrc
-```
+Stow skips `.bashrc.root`. [`add/shell`](https://github.com/beedware/.dotfiles/blob/main/add/shell)
+installs it for root and is already run by `add/cli` via `add/pde`.
 
 # tmux copy does not work with GNOME terminal
 
