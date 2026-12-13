@@ -1,45 +1,35 @@
 # Install Base Void Linux
 
-These steps cover using `cfdisk` or `fdisk` to create partitions before
-installing Void Linux.
-
-List disks first so you do not partition the wrong device:
-
-```bash
-lsblk
-cfdisk /dev/<DEVICE_NAME>
-```
-
-If prompted, choose `gpt` unless you specifically need legacy BIOS with `dos`.
-
 Recommended layout for a UEFI system:
 
 1. `512M` EFI System partition `/boot/efi`
 2. `4G` swap partition `[SWAP]`
 3. Remaining space for root `/`
 
-Inside `cfdisk`:
+## Use the installer
 
-- EFI partition: `EFI System`
-- Swap partition: `Linux swap`
-- Root partition: `Linux filesystem`
+From the live image, log in as `root` and run `void-installer`. Use its
+partitioning and filesystem steps with the layout above. Reboot after the
+installation finishes.
 
-Formatting the partitions, or via `void-installer`:
+## Alternative: prepare the partitions manually
 
-```bash
-mkfs.vfat -F 32 /dev/[BOOT_EFI]
-mkswap /dev/[SWAP]
-mkfs.ext4 /dev/[ROOT]
-swapon /dev/[SWAP]
-```
+Use `lsblk` to identify the target disk, then partition it with `cfdisk` or
+`fdisk`. On UEFI, choose `gpt` and use the partition types `EFI System`,
+`Linux swap`, and `Linux filesystem`.
 
-From the live image, log in as `root` and start the installer:
+Replace the example device paths below with the partitions you just created.
+Formatting erases their contents.
 
 ```bash
-void-installer
+mkfs.vfat -F 32 /dev/BOOT_EFI
+mkswap /dev/SWAP
+mkfs.ext4 /dev/ROOT
+swapon /dev/SWAP
 ```
 
-Use the layout above in the installer, then reboot into the installed system.
+Use these filesystems in the rest of your installation without formatting them
+again.
 
 # Clone the repository
 
@@ -91,9 +81,9 @@ handles Codeberg setup later.
 
 ## Install Script Dependencies
 
-Run `add/node` and `add/rust` before `add/cli`. Open a new shell if `npm` or
-`cargo` isn't on `PATH` yet. Run `add/flathub` before `add/gui` or `add/gaming`;
-it reboots when it finishes.
+Run `add/node` and `add/rust` before `add/cli`. If `npm` or `cargo` isn't on
+`PATH` yet, open a new login shell or sign out and back in. Run `add/flathub`
+before `add/gui` or `add/gaming`; it reboots when it finishes.
 
 ## Install Applications
 

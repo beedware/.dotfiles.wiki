@@ -4,7 +4,17 @@
 - [ ] `sudo xbps-remove -Oo`
 - [ ] `flatpak update`
 - [ ] `flatpak uninstall --unused`
-- [ ] `flatpak repair`
+
+## Optional maintenance
+
+**Remove old Void kernels.** Check the running version with `uname -r`, list
+installed images with `ls /boot/vmlinuz-*`, and list removable versions with
+`vkpurge list`. Keep the running kernel and at least one other kernel you've
+successfully booted. For each older version you no longer need, run
+`sudo vkpurge rm VERSION` with the exact version from `vkpurge list`. If you use
+GRUB, regenerate the boot menu with `sudo update-grub`.
+
+**Repair Flatpak.** Run `flatpak repair` if the installation needs repair.
 
 # Editors
 
@@ -14,9 +24,9 @@
 # Language Tooling
 
 - [ ] `rustup update`
-- [ ] `cargo install-update -a`
-- [ ] `tex-fmt`: `cargo install tex-fmt --locked --force`
-- [ ] `prettypst`: `cargo install --git=https://github.com/antonWetzel/prettypst.git --locked --force`
+- [ ] `cargo install-update -a` if `cargo-update` is installed
+- [ ] `tex-fmt` ([setup: `add/tex`](https://github.com/beedware/.dotfiles/blob/main/add/tex)): `cargo install tex-fmt --locked --force`
+- [ ] `prettypst` ([setup: `add/typst`](https://github.com/beedware/.dotfiles/blob/main/add/typst)): `cargo install --git=https://github.com/antonWetzel/prettypst.git --locked --force`
 - [ ] `volta install node@latest`
 - [ ] `volta list`
 - [ ] `add/ai`

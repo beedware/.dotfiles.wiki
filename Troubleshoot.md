@@ -1,9 +1,9 @@
-# tmux copy does not work with GNOME terminal
+# tmux copy to the X11 clipboard
 
-For X11 sessions, copy tmux selections to the system clipboard with `xclip`:
+If tmux selections don't reach the desktop clipboard in an X11 session, use
+`xclip` for copy mode:
 
 ```tmux
-set -g mouse on
 set -g set-clipboard off
 
 bind-key -T copy-mode-vi y send-keys -X copy-pipe-and-cancel "xclip -in -selection clipboard"
@@ -16,5 +16,22 @@ bind-key -T copy-mode-vi MouseDragEnd1Pane send-keys -X copy-pipe-and-cancel "xc
 bind-key -T copy-mode MouseDragEnd1Pane send-keys -X copy-pipe-and-cancel "xclip -in -selection clipboard"
 ```
 
-If existing copy-mode bindings already exist, replace them instead of adding
-duplicates.
+Replace any existing copy-mode bindings for these keys.
+
+# Hold NVIDIA driver packages on Void
+
+If you need to stay on a known-good NVIDIA driver release, hold the driver
+packages you have installed. Check their names with `xbps-query -l | grep nvidia`;
+omit packages you don't have, and substitute the names for your driver series
+if they differ from this example.
+
+```bash
+sudo xbps-pkgdb -m hold nvidia nvidia-dkms nvidia-firmware nvidia-gtklibs nvidia-libs nvidia-libs-32bit
+xbps-query -H
+```
+
+When you're ready to resume driver updates, unhold the same packages:
+
+```bash
+sudo xbps-pkgdb -m unhold nvidia nvidia-dkms nvidia-firmware nvidia-gtklibs nvidia-libs nvidia-libs-32bit
+```
