@@ -31,11 +31,7 @@ dotfiles repo. Some GUI tools fail when creating a temporary file beside that
 relative symlink target.
 
 Ensure the dotfiles config directory exists, then replace the symlink with an
-absolute one:
-
-```bash
-ln -sfn $HOME/.dotfiles/.config/mimeapps.list $HOME/.config/mimeapps.list
-```
+absolute one, the fix is in the `README.md`.
 
 Verify temp-file creation works next to the target:
 
