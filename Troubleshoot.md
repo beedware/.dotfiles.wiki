@@ -30,7 +30,7 @@ Ensure the dotfiles config directory exists, then replace the symlink with an
 absolute one:
 
 ```bash
-ln -sfn ~/.dotfiles/.config/mimeapps.list /home/beed/.config/mimeapps.list
+ln -sfn $HOME/.dotfiles/.config/mimeapps.list $HOME/.config/mimeapps.list
 ```
 
 Verify temp-file creation works next to the target:
